@@ -96,7 +96,7 @@ jobs:
         continue-on-error: true
         if: inputs.OPTION_RUN_IMPORT == true #${{ github.event.inputs.OPTION_RUN_IMPORT == true }} #inputs.OPTION_RUN_IMPORT == true
         run: |
-          terraform import -input=false azurerm_federated_identity_credential.this ${{ inputs.AZURE_FEDERATED_CREDENTIAL_RID }}
+          terraform import -input=false azurerm_federated_identity_credential.this "/subscriptions/3c978daf-4ed2-4427-9e31-656744f48380/resourceGroups/RG_Rdam_LZ_Applications_Alg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-rdam-lz-terraform-prd-001/federatedIdentityCredentials/GitHub-sub_rdam_applications_OLD"
 
       - name: Terraform Format
         run: terraform fmt -check

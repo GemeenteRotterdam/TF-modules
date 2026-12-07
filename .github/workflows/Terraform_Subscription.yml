@@ -92,11 +92,11 @@ jobs:
             -backend-config="key=${{ inputs.AZURE_BACKEND_STATE_FILE }}" \
             -backend-config="use_azuread_auth=true"
 
-      - name: Terraform Import
-        continue-on-error: true
-        if: inputs.OPTION_RUN_IMPORT == true #${{ github.event.inputs.OPTION_RUN_IMPORT == true }} #inputs.OPTION_RUN_IMPORT == true
-        run: |
-          terraform import -input=false azurerm_federated_identity_credential.this "/subscriptions/aa20029e-2e39-4966-acb2-70e228663a84/resourceGroups/RG_Rdam_PF_Management_Alg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-rdam-management-terra-prd-001/federatedIdentityCredentials/GitHub-sub_rdam_management_OLD"
+      # - name: Terraform Import
+      #   continue-on-error: true
+      #   if: inputs.OPTION_RUN_IMPORT == true #${{ github.event.inputs.OPTION_RUN_IMPORT == true }} #inputs.OPTION_RUN_IMPORT == true
+      #   run: |
+      #     terraform import -input=false azurerm_federated_identity_credential.this "/subscriptions/aa20029e-2e39-4966-acb2-70e228663a84/resourceGroups/RG_Rdam_PF_Management_Alg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-rdam-management-terra-prd-001/federatedIdentityCredentials/GitHub-sub_rdam_management_OLD"
 
       - name: Terraform Format
         run: terraform fmt -check

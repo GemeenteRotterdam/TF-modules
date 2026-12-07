@@ -92,6 +92,9 @@ jobs:
             -backend-config="key=${{ inputs.AZURE_BACKEND_STATE_FILE }}" \
             -backend-config="use_azuread_auth=true"
 
+      - name: Terraform State Remove
+        run: terraform state rm -lock-timeout=5m 'azurerm_federated_identity_credential.this'
+
       - name: Terraform Import
         continue-on-error: true
         if: inputs.OPTION_RUN_IMPORT == true #${{ github.event.inputs.OPTION_RUN_IMPORT == true }} #inputs.OPTION_RUN_IMPORT == true

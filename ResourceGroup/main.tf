@@ -3,7 +3,6 @@ resource "azurerm_resource_group" "rg" {
   location = var.location
   tags = {
     backup                  = var.tags.backup
-    "business financial id" = var.tags.business_financial_id
     "change number"         = var.tags.change_number
     classification          = var.tags.classification
     clustername             = var.tags.clustername

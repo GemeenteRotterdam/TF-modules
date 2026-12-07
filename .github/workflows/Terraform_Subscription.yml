@@ -96,7 +96,7 @@ jobs:
         continue-on-error: true
         if: inputs.OPTION_RUN_IMPORT == true #${{ github.event.inputs.OPTION_RUN_IMPORT == true }} #inputs.OPTION_RUN_IMPORT == true
         run: |
-          terraform import -input=false azurerm_federated_identity_credential.this "/subscriptions/aa20029e-2e39-4966-acb2-70e228663a84/resourcegroups/RG_Rdam_PF_Management_Alg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-rdam-management-terra-prd-001/federatedIdentityCredentials/GitHub-sub_rdam_management"
+          terraform import -input=false azurerm_federated_identity_credential.this "/subscriptions/aa20029e-2e39-4966-acb2-70e228663a84/resourcegroups/RG_Rdam_PF_Management_Alg/providers/Microsoft.ManagedIdentity/userAssignedIdentities/id-rdam-management-terra-prd-001/federatedIdentityCredentials/GitHub-sub_rdam_management_OLD"
 
       - name: Terraform Format
         run: terraform fmt -check

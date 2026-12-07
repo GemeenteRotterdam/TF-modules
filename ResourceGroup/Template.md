@@ -8,6 +8,7 @@ module "rg_example_dev" {
 
   tags = {
     backup                = ""
+    business_financial_id = ""
     change_number         = ""
     classification        = ""
     clustername           = ""

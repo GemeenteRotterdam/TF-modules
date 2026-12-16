@@ -124,7 +124,7 @@ jobs:
         id: tf-plan
         if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'schedule'
         run: |
-          terraform plan -input=false -out=tfplan
+          terraform plan -input=false -lock=false -out=tfplan
           terraform show -no-color tfplan | tee plan_output.log
           terraform show -json tfplan > tfplan.json
 

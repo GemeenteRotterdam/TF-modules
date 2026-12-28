@@ -92,15 +92,6 @@ jobs:
             -backend-config="key=${{ inputs.AZURE_BACKEND_STATE_FILE }}" \
             -backend-config="use_azuread_auth=true"
 
-      - name: Terraform State Remove
-        run: |
-          terraform state rm 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_private_endpoint.example'
-
-      - name: Terraform Import
-        continue-on-error: true
-        run: |
-          terraform import -input=false 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_private_endpoint.example' '/subscriptions/ac0c8776-a45d-4964-93e5-6e8a236c6d88/resourceGroups/rg-rdam-hip-apim-alg-prd-001/providers/Microsoft.Network/privateEndpoints/pep-rdam-apimalg-prd-002'
-          
       - name: Terraform Format
         run: terraform fmt -check
 

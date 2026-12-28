@@ -95,8 +95,8 @@ jobs:
       - name: Terraform Import
         continue-on-error: true
         run: |
-          terraform import -input=false module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault.example "/subscriptions/ac0c8776-a45d-4964-93e5-6e8a236c6d88/resourceGroups/rg-rdam-hip-apim-alg-prd-001/providers/Microsoft.KeyVault/vaults/kv-rdam-apimalg-prd-001"
-          terraform import -input=false module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault_key.key "/subscriptions/ac0c8776-a45d-4964-93e5-6e8a236c6d88/resourceGroups/rg-rdam-hip-apim-alg-prd-001/providers/Microsoft.KeyVault/vaults/kv-rdam-apimalg-prd-001/keys/cmk-rdam-apimalg-prd-001"
+          terraform import -input=false 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault.example' '/subscriptions/ac0c8776-a45d-4964-93e5-6e8a236c6d88/resourceGroups/rg-rdam-hip-apim-alg-prd-001/providers/Microsoft.KeyVault/vaults/kv-rdam-apimalg-prd-001'
+          terraform import -input=false 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault_key.key' '/subscriptions/ac0c8776-a45d-4964-93e5-6e8a236c6d88/resourceGroups/rg-rdam-hip-apim-alg-prd-001/providers/Microsoft.KeyVault/vaults/kv-rdam-apimalg-prd-001/keys/cmk-rdam-apimalg-prd-001'
           
       - name: Terraform Format
         run: terraform fmt -check

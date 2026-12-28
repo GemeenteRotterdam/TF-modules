@@ -12,6 +12,7 @@ variable "tags" {
   description = "Tags to apply to the resource group"
   type = object({
     backup                = optional(string)
+    business_financial_id = optional(string)
     change_number         = optional(string)
     classification        = optional(string)
     clustername           = optional(string)

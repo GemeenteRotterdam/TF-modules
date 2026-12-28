@@ -92,16 +92,10 @@ jobs:
             -backend-config="key=${{ inputs.AZURE_BACKEND_STATE_FILE }}" \
             -backend-config="use_azuread_auth=true"
 
-      - name: Terraform State Remove
-        run: |
-          terraform state rm 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault.example'
-          terraform state rm 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault_key.key'
-
       - name: Terraform Import
         continue-on-error: true
         run: |
-          terraform import -input=false 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault.example' '/subscriptions/ac0c8776-a45d-4964-93e5-6e8a236c6d88/resourceGroups/rg-rdam-hip-apim-alg-prd-001/providers/Microsoft.KeyVault/vaults/kv-rdam-apimalg-prd-001'
-          terraform import -input=false 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault_key.key' '/subscriptions/ac0c8776-a45d-4964-93e5-6e8a236c6d88/resourceGroups/rg-rdam-hip-apim-alg-prd-001/providers/Microsoft.KeyVault/vaults/kv-rdam-apimalg-prd-001/keys/cmk-rdam-apimalg-prd-001'
+          terraform import -input=false 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault_key.key' 'https://kv-rdam-apimalg-prd-001.vault.azure.net/keys/cmk-rdam-apimalg-prd-001/844f07f03a584854939aefa330690e2f'
           
       - name: Terraform Format
         run: terraform fmt -check

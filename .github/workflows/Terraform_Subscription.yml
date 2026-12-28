@@ -92,6 +92,11 @@ jobs:
             -backend-config="key=${{ inputs.AZURE_BACKEND_STATE_FILE }}" \
             -backend-config="use_azuread_auth=true"
 
+      - name: Terraform State Remove
+        run: |
+          terraform state rm 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault.example'
+          terraform state rm 'module.standard["kv-rdam-apimalg-prd-001"].azurerm_key_vault_key.key'
+
       - name: Terraform Import
         continue-on-error: true
         run: |
